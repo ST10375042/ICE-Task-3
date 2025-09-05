@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoHarvest Organic Market</title>
+  <meta name="description" content="EcoHarvest Organic Market: website proposal">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    :root {
+      --brand: #1f7a5c;
+      --accent: #f0b429;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(0,0,0,0.1);
+      --muted: #666;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      line-height: 1.6;
+      background: #f9fdfb;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      box-shadow: var(--shadow);
+      z-index: 10;
+      padding: 0.8rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand img {
+      width: 55px;
+      border: 2px solid var(--accent);
+      background: #fff;
+      border-radius: 50%;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+    .brand span {
+      font-weight: bold;
+      color: var(--brand);
+      font-size: 1.2rem;
+      vertical-align: middle;
+    }
+    nav a {
+      margin: 0 0.6rem;
+      text-decoration: none;
+      color: var(--brand);
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      background: url('https://source.unsplash.com/1600x900/?organic,farmers-market') no-repeat center/cover;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.45);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      padding: 1rem;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--radius);
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      margin: 0.3rem;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    /* Deliverables */
+    .deliverables {
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+    .deliverables h2 {
+      color: var(--brand);
+      margin-bottom: 1.5rem;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h3 {
+      color: var(--brand);
+      margin-bottom: 0.6rem;
+    }
+
+    /* Gallery Preview */
+    .gallery-preview {
+      background: #eafaf4;
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+    .gallery-preview h2 {
+      color: var(--brand);
+      margin-bottom: 1.5rem;
+    }
+    .gallery-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .gallery-row img {
+      width: 280px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: 0.4s;
+    }
+    .gallery-row img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Quick Links */
+    .quick-links {
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .quick-links h2 {
+      color: var(--brand);
+    }
+    .links a {
+      margin: 0 0.5rem;
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Form */
+    .form-section {
+      background: #fff;
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .form-section h2 {
+      color: var(--brand);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    form label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 0.3rem;
+      font-size: 1rem;
+    }
+    form button {
+      margin-top: 1rem;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font-size: 1rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    form button:hover {
+      background: var(--accent);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: linear-gradient(180deg, #1f7a5c 0%, #0a4238 100%);
+      color: #eafaf4;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .site-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="https://i0.wp.com/floridafarmdirect.com/wp-content/uploads/2022/02/first.jpg?fit=521%2C528" alt="EcoHarvest logo">
+      <span>EcoHarvest</span>
+    </a>
+    <nav class="primary-menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="products.html">Products</a>
+      <a href="info.html">Info</a>
+      <a href="shop.html">Shop</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>EcoHarvest Organic Market</h1>
+      <p>Fresh. Local. Sustainable. Discover organic produce, farmer stories, and recipes that nourish both body and planet.</p>
+      <a class="btn" href="products.html">Explore Products</a>
+      <a class="btn" href="proposal-ecoharvest.html">View Proposal</a>
+    </div>
+  </section>
+
+  <!-- Deliverables -->
+  <section class="deliverables">
+    <h2>Project Deliverables</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Proposal</h3>
+        <p>Detailed EcoHarvest project proposal document.</p>
+      </div>
+      <div class="card">
+        <h3>8+ Pages</h3>
+        <p>Responsive HTML pages including shop & gallery.</p>
+      </div>
+      <div class="card">
+        <h3>Timeline</h3>
+        <p>Clear milestones and project roadmap included.</p>
+      </div>
+      <div class="card">
+        <h3>References</h3>
+        <p>Full IIE Harvard-style references compiled.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Preview -->
+  <section class="gallery-preview">
+    <h2>Fresh From the Market</h2>
+    <div class="gallery-row">
+      <img src="https://plus.unsplash.com/premium_photo-1664640733890-17acaf0529a5?fm=jpg&q=60&w=800" alt="Organic vegetables">
+      <img src="https://images.unsplash.com/photo-1606230749281-a3305ca0feac?fm=jpg&q=60&w=800" alt="Farmers market">
+      <img src="https://plus.unsplash.com/premium_photo-1667829652027-747a608f99ba?fm=jpg&q=60&w=800" alt="Organic fruits">
+      <img src="https://plus.unsplash.com/premium_photo-1661962982373-8cfad08924dd?fm=jpg&q=60&w=800" alt="Sustainable farm">
+    </div>
+    <p><a class="btn" href="gallery.html">See Full Gallery</a></p>
+  </section>
+
+  <!-- Quick Links -->
+  <section class="quick-links">
+    <h2>Quick Links</h2>
+    <div class="links">
+      <a href="about.html">About</a> •
+      <a href="products.html">Products</a> •
+      <a href="info.html">Info</a> •
+      <a href="contact.html">Contact</a> •
+      <a href="proposal-ecoharvest.html">Proposal</a> •
+      <a href="references.html">References</a> •
+      <a href="shop.html">Shop</a> •
+      <a href="enquiry.html">Enquiry</a> •
+      <a href="gallery.html">Gallery</a>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="form-section">
+    <h2>Get in Touch</h2>
+    <form action="#" method="post">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Your Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>© <span id="year"></span> EcoHarvest Organic Market — Student Project (WEDE5020)</p>
+    <p><a href="references.html">References</a></p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
